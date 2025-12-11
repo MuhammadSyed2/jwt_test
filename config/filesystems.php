@@ -60,6 +60,20 @@ return [
             'report' => false,
         ],
 
+        'chunks' => [
+            'driver' => 'local',
+            // This folder will store the temporary chunks
+            'root' => storage_path('app/chunks'), 
+        ],
+
+        'uploads' => [
+            'driver' => 'local',
+            // This is where the fully assembled file will be saved
+            'root' => storage_path('app/public/uploads'),
+            'url' => env('APP_URL').'/storage/uploads',
+            'visibility' => 'public',
+        ],
+
     ],
 
     /*

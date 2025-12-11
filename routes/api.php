@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ChunkUploadController;
 use App\Http\Controllers\CrudController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -23,3 +24,5 @@ Route::middleware('auth:api')->group(function () {
     Route::post('/refresh', [AuthController::class, 'refresh']);
     Route::apiResource('crud',CrudController::class);
 });
+
+// Route::post('/upload-chunk', [ChunkUploadController::class, 'upload'])->name('upload.chunk');
