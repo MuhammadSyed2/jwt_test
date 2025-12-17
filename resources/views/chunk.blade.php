@@ -7,11 +7,31 @@
         <link href="filepond.css" rel="stylesheet" />
     </head>
     <body>
+        
+        @if (session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        @if (session('error'))
+            {{-- You can also handle error messages similarly --}}
+            <div class="alert alert-danger">
+                {{ session('error') }}
+            </div>
+        @endif
 
         <div class="container">
-            <form action="{{ route('upload.chunk') }}" class="dropzone" id="my-dropzone">
+            <form action="{{ route('uploadchunks') }}" class="dropzone" id="my-dropzone">
                 @csrf
                 <input type="file" name="file">
+            </form>
+
+            <form action="{{ route('csv_upload_crypto') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                <label for="">Upload CSV</label><br>
+                <input type="file" name="csv_file">
+                <button type="submit">Submit</button>
             </form>
         </div>
 
